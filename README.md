@@ -100,16 +100,18 @@ RDM, first check that the `modes_D4` structure still matches: `-ld` should agree
 
 ### Signing
 
-Builds are signed ad-hoc, which is enough on the Mac that made them. To give the app to others, build
-with a Developer ID certificate, then notarize it. Notarization also requires the hardened runtime
+Builds, including the released ones, are signed ad-hoc. They open normally on the Mac that made them,
+but downloaded copies need the **Open Anyway** step. Avoiding that takes a build signed with a
+Developer ID certificate and notarized by Apple. Notarization also requires the hardened runtime
 and a secure timestamp, which the Makefile doesn't enable yet.
 
     make SIGN_IDENTITY="Developer ID Application: ..."
 
 ### Releasing
 
-1. Set the new version in both `Makefile` (`VERSION`) and `Info.plist` (two entries), and commit.
-2. Run `make clean zip`.
+1. Set the new version in both `Makefile` (`VERSION`) and `Info.plist` (two entries), add a line to
+   `Resources/Credits.rtf` (shown in the About window), then commit and push.
+2. Run `make clean zip` and check that the app in the zip opens.
 3. Tag and publish: `gh release create v2.3 RDM-2.3.zip --title "RDM 2.3" --notes "…"`
 
 ### Contributing
@@ -120,7 +122,8 @@ Mac and displays you tested with, as results depend on all three.
 ## History and credits
 
 RDM is now maintained here by [olgv](https://github.com/olgv). It continues
-[avibrazil/RDM](https://github.com/avibrazil/RDM) by Avi Alkalay, which is archived. Thanks to everyone who built RDM:
+[avibrazil/RDM](https://github.com/avibrazil/RDM) by Avi Alkalay, which is archived.
+Thanks to everyone who built RDM:
 
 - **[Paul Griffin](https://phoenix-dev.com)** – original version (0.2). The early work was
   shared in 2012 on [Reddit](https://www.reddit.com/r/apple/comments/vi9yf/set_your_retina_macbook_pros_resolution_to/)

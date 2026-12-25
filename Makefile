@@ -9,8 +9,8 @@ CC=clang++
 PACKAGE_BUILD=/usr/bin/pkgbuild
 # Universal binary: Apple Silicon and Intel
 ARCH_FLAGS=-arch arm64 -arch x86_64 -mmacosx-version-min=11.0
-# "-" is an ad-hoc signature, enough to run on the Mac that built it.
-# To distribute: make SIGN_IDENTITY="Developer ID Application: ..."
+# "-" is an ad-hoc signature: downloaded copies must be approved with "Open Anyway".
+# With a certificate: make SIGN_IDENTITY="Developer ID Application: ..."
 SIGN_IDENTITY=-
 
 .PHONY: build
