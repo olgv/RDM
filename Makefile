@@ -36,7 +36,7 @@ clean:
 	rm -f *icns
 	rm -rf RDM.app
 	rm -rf pkgroot dmgroot
-	rm -f *.pkg *.dmg
+	rm -f *.pkg *.dmg *.zip
 
 %.o: %.mm
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(ARCH_FLAGS) $< -c -o $@
@@ -44,6 +44,11 @@ clean:
 
 %.icns: %.png
 	sips -s format icns $< --out $@
+
+# The file to attach to a GitHub release
+zip: RDM.app
+	rm -f RDM-$(VERSION).zip
+	ditto -c -k --norsrc --noextattr --keepParent $< RDM-$(VERSION).zip
 
 pkg: RDM.app
 	mkdir -p pkgroot/Applications
@@ -62,4 +67,4 @@ dmg: pkg
 	rm -f RDM.dmg
 	ln -s RDM-$(VERSION).dmg RDM.dmg
 
-.PHONY: pkg dmg install build clean
+.PHONY: zip pkg dmg install build clean

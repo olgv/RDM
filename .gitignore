@@ -1,0 +1,11 @@
+# Build products
+*.o
+*.icns
+*.pkg
+*.dmg
+*.zip
+/SetResX
+/RDM.app/
+/pkgroot/
+/dmgroot/
+.DS_Store
