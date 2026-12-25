@@ -144,7 +144,7 @@ Thanks to everyone who built RDM:
   system, installer packages, icon and menu sorting
   ([his article](https://avi.alkalay.net/2016/10/rdm-tweaks-macos-display.html)).
 - **[Arya McCarthy](https://github.com/aryamccarthy)** – Dark Mode and Retina support for the interface (2.2).
-- **[olgv](https://github.com/olgv)** – Apple Silicon and macOS 27 support (2.3), current maintainer.
+- **[Oliviu L.Ghenciu](https://github.com/olgv)** – Apple Silicon and macOS 27 support (2.3), current maintainer.
 
 ## License
 
