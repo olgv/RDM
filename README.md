@@ -121,10 +121,13 @@ and a secure timestamp, which the Makefile doesn't enable yet.
 
 ### Releasing
 
-1. Set the new version in both `Makefile` (`VERSION`) and `Info.plist` (two entries), add a line to
-   `Resources/Credits.rtf` (shown in the About window), then commit and push.
-2. Run `make clean zip` and check that the app in the zip opens.
-3. Tag and publish: `gh release create v2.3 RDM-2.3.zip --title "RDM 2.3" --notes "…"`
+1. In `Info.plist`, set the version (`CFBundleShortVersionString`) and build number (`CFBundleVersion`,
+   a whole number that goes up with every release). The About window shows them as `2.3 (2)`.
+2. For a new version, add a line to `Resources/Credits.rtf`, which the About window also shows. Then
+   commit and push.
+3. Run `make clean zip` and check that the app in the zip opens.
+4. Tag and publish:
+   `gh release create v2.3-2 RDM-2.3-2.zip --latest --title "RDM 2.3 (2)" --notes "…"`
 
 ### Contributing
 
@@ -133,7 +136,7 @@ Mac and displays you tested with, as results depend on all three.
 
 ## History and credits
 
-RDM is now maintained here by [olgv](https://github.com/olgv). It continues
+RDM is now maintained here by [Oliviu L.Ghenciu](https://github.com/olgv). It continues
 [avibrazil/RDM](https://github.com/avibrazil/RDM) by Avi Alkalay, which is archived.
 Thanks to everyone who built RDM:
 

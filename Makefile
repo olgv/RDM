@@ -3,7 +3,9 @@
 PREFIX=/usr
 IDENTIFIER=net.alkalay.RDM
 
-VERSION=2.3
+# Version and build number are set in Info.plist
+VERSION:=$(shell /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Info.plist)
+BUILD:=$(shell /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' Info.plist)
 
 CC=clang++
 PACKAGE_BUILD=/usr/bin/pkgbuild
@@ -47,8 +49,8 @@ clean:
 
 # The file to attach to a GitHub release
 zip: RDM.app
-	rm -f RDM-$(VERSION).zip
-	ditto -c -k --norsrc --noextattr --keepParent $< RDM-$(VERSION).zip
+	rm -f RDM-$(VERSION)-$(BUILD).zip
+	ditto -c -k --norsrc --noextattr --keepParent $< RDM-$(VERSION)-$(BUILD).zip
 
 pkg: RDM.app
 	mkdir -p pkgroot/Applications
