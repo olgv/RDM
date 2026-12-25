@@ -7,7 +7,7 @@ opposed to Apple's max supported 1680×1050. It is accessible from the menu bar.
 You should prefer resolutions marked with ⚡️ (lightning), which indicates the resolution
 is HiDPI or 2× or more dense in pixels.
 
-For more practical results, add RDM.app to your Login Items in **System Preferences ➡ Users & Groups ➡ Login Items**.
+For more practical results, add RDM.app to your Login Items in **System Settings ➡ General ➡ Login Items**.
 This way RDM will run automatically on startup.
 
 This software was studied and released [here](http://garethjenkins.com/2012/07/01/investigating-a-high-resolution-retina-utility-for-macbook-pro-1x-and-2x-modes/#comment-623)
@@ -19,3 +19,14 @@ uncommented and undocumented. But I'm sure they would enjoy you to freely use it
 
 Want installable binary package? [It is here](http://avi.alkalay.net/software/RDM/).
 
+## Building
+
+Requires macOS 11 or later and the Xcode command line tools (`xcode-select --install`).
+
+    make        # builds RDM.app, a universal binary for Apple Silicon and Intel
+    make pkg    # installer package
+    make dmg    # disk image containing the package
+
+The app is signed ad-hoc by default, which is enough for the Mac that built it. To give it to
+others, pass a Developer ID certificate with `make SIGN_IDENTITY="Developer ID Application: ..."`
+and notarize the result.

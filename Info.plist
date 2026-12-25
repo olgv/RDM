@@ -16,6 +16,8 @@
 	<string>net.alkalay.RDM</string>
 	<key>CFBundleName</key>
 	<string>RDM</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>11.0</string>
 	<key>LSUIElement</key>
 	<string>1</string>
 	<key>NSHighResolutionCapable</key>
@@ -23,8 +25,8 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>Distributed under GNU General Public License v3.0</string>
 	<key>CFBundleVersion</key>
-	<string>2.2</string>
+	<string>2.3</string>
 	<key>CFBundleShortVersionString</key>
-	<string>2.2</string>
+	<string>2.3</string>
 </dict>
 </plist>

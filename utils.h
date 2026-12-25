@@ -1,3 +1,4 @@
+#import <ApplicationServices/ApplicationServices.h>
 
 
 typedef union
@@ -9,8 +10,10 @@ typedef union
 		uint32_t flags;		// 0x4
 		uint32_t width;		// 0x8
 		uint32_t height;	// 0xC
-		uint32_t depth;		// 0x10
-		uint32_t dc2[42];
+		uint32_t depth;		// 0x10, OS-internal depth code: 4 on old releases, 8 on macOS 27
+		uint32_t bytesPerRow;	// 0x14
+		uint32_t bitsPerPixel;	// 0x18
+		uint32_t dc2[40];
 		uint16_t dc3;
 		uint16_t freq;		// 0xBC
 		uint32_t dc4[4];

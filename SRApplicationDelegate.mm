@@ -74,7 +74,7 @@
 				if(mainModeNum == j)
 				{
 					mainItem = item;
-					[item setState: NSOnState];	
+					[item setState: NSControlStateValueOn];	
 				}
 				[displayMenuItems addObject: item];
 				[item release];
@@ -158,7 +158,7 @@
 				if(mainModeNum == j)
 				{
 					mainItem = item;
-					[item setState: NSOnState];	
+					[item setState: NSControlStateValueOn];	
 				}
 				[displayMenuItems addObject: item];
 				[item release];
@@ -244,16 +244,17 @@
 	statusItem = [[[NSStatusBar systemStatusBar] statusItemWithLength: NSSquareStatusItemLength] retain];
 	
 	NSImage* statusImage = [NSImage imageNamed: @"StatusIcon"];
-	[statusItem setImage: statusImage];
-	[statusItem setHighlightMode: YES];
-
-  BOOL supportsDarkMenu = !(floor(NSAppKitVersionNumber) < 1343);  // NSAppKitVersionNumber10_10
-  if (supportsDarkMenu) {
-    [[statusItem image] setTemplate:YES];
-  }
+	[statusImage setTemplate: YES];
+	[[statusItem button] setImage: statusImage];
 
 	[self refreshStatusMenu];
 	
+}
+
+// Displays were connected, disconnected or reconfigured outside of RDM
+- (void) applicationDidChangeScreenParameters: (NSNotification*) notification
+{
+	[self refreshStatusMenu];
 }
 
 @end

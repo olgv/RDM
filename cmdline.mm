@@ -155,11 +155,11 @@ int cmdline_main(int argc, const char * argv[])
 			for(int i=0; i<nDisplays; i++)
 			{
 				int modeNum;
-				CGSGetCurrentDisplayMode(display, &modeNum);
+				CGSGetCurrentDisplayMode(displays[i], &modeNum);
 				modes_D4 mode;
-				CGSGetDisplayModeDescriptionOfLength(display, modeNum, &mode, 0xD4);
+				CGSGetDisplayModeDescriptionOfLength(displays[i], modeNum, &mode, 0xD4);
 				
-				int mBitres = (mode.derived.depth == 4) ? 32 : 16;
+				int mBitres = mode.derived.bitsPerPixel;
 				
 				fprintf(stdout, "Display %d: {resolution=%dx%d, scale = %.1f, freq = %d, bits/pixel = %d}\n", i, mode.derived.width, mode.derived.height, mode.derived.density, mode.derived.freq, mBitres);
 				
@@ -180,7 +180,7 @@ int cmdline_main(int argc, const char * argv[])
 					continue;
 				if(height && mode.derived.height != height)
 					continue;
-				int mBitres = (mode.derived.depth == 4) ? 32 : 16;
+				int mBitres = mode.derived.bitsPerPixel;
 				if(bitRes && mBitres != bitRes)
 					continue;
 				if(scale && mode.derived.density != scale)
@@ -254,7 +254,7 @@ int cmdline_main(int argc, const char * argv[])
 			{
 				scale = mode.derived.density;
 			}
-			int mBitres = (mode.derived.depth == 4) ? 32 : 16;
+			int mBitres = mode.derived.bitsPerPixel;
 			if(!bitRes)
 			{
 				bitRes = mBitres;
@@ -276,7 +276,7 @@ int cmdline_main(int argc, const char * argv[])
 					continue;
 				if(height && mode.derived.height != height)
 					continue;
-				int mBitres = (mode.derived.depth == 4) ? 32 : 16;
+				int mBitres = mode.derived.bitsPerPixel;
 				if(bitRes && mBitres != bitRes)
 					continue;
 				if(scale && mode.derived.density != scale)

@@ -24,7 +24,7 @@
 		
 		refreshRate = mode->derived.freq;
 		
-		colorDepth = (mode->derived.depth == 4) ? 32 : 16;
+		colorDepth = mode->derived.bitsPerPixel;
 		
 		
 		NSString* title;

@@ -3,11 +3,15 @@
 PREFIX=/usr
 IDENTIFIER=net.alkalay.RDM
 
-VERSION=2.2
+VERSION=2.3
 
-CC=llvm-g++
+CC=clang++
 PACKAGE_BUILD=/usr/bin/pkgbuild
-ARCH_FLAGS=-arch x86_64
+# Universal binary: Apple Silicon and Intel
+ARCH_FLAGS=-arch arm64 -arch x86_64 -mmacosx-version-min=11.0
+# "-" is an ad-hoc signature, enough to run on the Mac that built it.
+# To distribute: make SIGN_IDENTITY="Developer ID Application: ..."
+SIGN_IDENTITY=-
 
 .PHONY: build
 
@@ -19,6 +23,7 @@ RDM.app: SetResX Resources Info.plist monitor.icns
 	rm RDM.app/Contents/Resources/StatusIcon_sel.png
 	rm RDM.app/Contents/Resources/StatusIcon_sel@2x.png
 	mv monitor.icns RDM.app/Contents/Resources
+	codesign --force --sign "$(SIGN_IDENTITY)" RDM.app
 
 
 SetResX: main.o SRApplicationDelegate.o ResMenuItem.o cmdline.o utils.o 
