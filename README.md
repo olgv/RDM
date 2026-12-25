@@ -3,7 +3,7 @@
 RDM is a small macOS menu bar app for switching the resolution and refresh rate of any
 connected display, including modes that System Settings doesn't offer.
 
-![RDM menu showing the available resolutions for each display](https://cloud.githubusercontent.com/assets/3484242/7100316/255a7d74-dff0-11e4-9bf9-16e726336e29.png)
+![RDM menu showing the available resolutions for each display](docs/rdm-screenshot.png)
 
 - Lists every mode macOS reports for each display, not just Apple's short selection.
 - Marks HiDPI (Retina) modes with ⚡️.
@@ -140,7 +140,7 @@ RDM is now maintained here by [Oliviu L.Ghenciu](https://github.com/olgv). It co
 [avibrazil/RDM](https://github.com/avibrazil/RDM) by Avi Alkalay, which is archived.
 Thanks to everyone who built RDM:
 
-- **[Paul Griffin](https://phoenix-dev.com)** – original version (0.2). The early work was
+- **[Paul Griffin](https://github.com/phoenix3200)** – original version (0.2). The early work was
   shared in 2012 on [Reddit](https://www.reddit.com/r/apple/comments/vi9yf/set_your_retina_macbook_pros_resolution_to/)
   and on Gareth Jenkins' blog (garethjenkins.com, no longer reachable).
 - **[Avi Alkalay](https://github.com/avibrazil)** – put the code on GitHub and maintained it: build
