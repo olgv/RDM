@@ -9,7 +9,7 @@ connected display, including modes that System Settings doesn't offer.
 - Marks HiDPI (Retina) modes with ⚡️.
 - Can also be used from the command line and in scripts.
 - Built for Apple Silicon and Intel Macs with macOS 11 or later. Version 2.3 has been tested on
-  macOS 27 on Apple Silicon; reports from other setups are welcome.
+  macOS 27 on Apple Silicon; [reports from other setups](#reporting-problems) are welcome.
 
 ## Install
 
@@ -62,6 +62,18 @@ The app's executable also accepts options. Without any, it starts the menu bar a
 | `-b`, `--bits` | Bits per pixel (default when switching: current value) |
 
 The refresh rate can't be chosen here: RDM uses the first mode that matches. Use the menu for that.
+
+## Reporting problems
+
+Check the [existing issues](https://github.com/olgv/RDM/issues) first, then
+[open a new one](https://github.com/olgv/RDM/issues/new) if yours isn't there. Please include:
+
+- what you did, what you expected and what happened instead
+- your RDM version (**About RDM** in the menu) and macOS version
+- your Mac model and the displays connected to it
+- the output of this command, if it runs:
+
+      /Applications/RDM.app/Contents/MacOS/SetResX -ld
 
 ## For developers
 
